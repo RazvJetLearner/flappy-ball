@@ -1,5 +1,5 @@
 import pgzrun
-import random
+from random import randint
 
 TITLE = 'flappy ball'
 WIDTH = 800
@@ -8,12 +8,12 @@ HEIGHT = 600
 R = randint(0,255) 
 G = randint(0,255) 
 B = randint(0,255) 
-clr = R,G,B
+CLR = R,G,B
 
 Gravity = 2000
 
 class Ball:
-    def __init__(self):
+    def __init__(self, initial_x, initial_y):
         self.x = initial_x
         self.y = initial_y
         self.vx = 200
@@ -35,8 +35,8 @@ def update(dt):
     ball.vy += Gravity * dt
     ball.y += (uy + ball.vy) * 0.5 * dt
 
-    if ballall.y > HEIGHT - ball.radius:
-        ball.y = height - ball.radius
+    if ball.y > HEIGHT - ball.radius:
+        ball.y = HEIGHT - ball.radius
         ball.vy -ball.vy * 0.9
 
     ball.x += ball.vx *dt
